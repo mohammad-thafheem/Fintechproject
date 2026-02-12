@@ -7,9 +7,6 @@ Base = declarative_base()
 Session = sessionmaker(bind=engine)
 session = Session()
 
-
-# ================= MODELS =================
-
 class Category(Base):
     __tablename__ = "categories"
     id = Column(Integer, primary_key=True)
@@ -46,9 +43,6 @@ class Budget(Base):
 
 
 Base.metadata.create_all(engine)
-
-
-# ================= FUNCTIONS =================
 
 def add_category():
     name = input("Category name: ")
@@ -142,8 +136,6 @@ def budget_alert():
         print("Within budget")
 
 
-# ================= MENU =================
-
 while True:
     print("""
 ===== FINTRACK PRO =====
@@ -173,8 +165,6 @@ while True:
     elif choice == "6":
         category_report()
     elif choice == "7":
-
-
         set_budget()
     elif choice == "8":
         budget_alert()
